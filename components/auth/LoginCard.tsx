@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
 import { View, Alert } from 'react-native';
-import InputField from './InputFields';
-import PasswordField from './PasswordField';
-import LoginButton from './LoginButton';
-import FaceLoginButton from './FaceLoginButton';
+import InputField from '../common/InputFields';
+import PasswordField from '../common/PasswordField';
+import LoginButton from '../auth/LoginButton';
+import FaceLoginButton from '../auth/FaceLoginButton';
+import FaceRegisterButton from '../auth/FaceRegisterButton';
+import { LoginCardProps } from '../../types/types';
 
-interface LoginCardProps {
-  onFaceLoginPress: () => void;
-}
-
-const LoginCard = ({ onFaceLoginPress }: LoginCardProps) => {
+const LoginCard = ({ onFaceLoginPress, onRegisterPress }: LoginCardProps) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -38,6 +36,7 @@ const LoginCard = ({ onFaceLoginPress }: LoginCardProps) => {
       <PasswordField value={password} onChangeText={setPassword} />
       <LoginButton onPress={handleLogin} isLoading={isLoading} />
       <FaceLoginButton onPress={onFaceLoginPress} />
+      <FaceRegisterButton onPress={onRegisterPress} />
     </View>
   );
 };

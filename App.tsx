@@ -1,24 +1,13 @@
-import React, { useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { View } from 'react-native';
-import LoginScreen from './Screens/LoginScreen';
-import HomeScreen from './Screens/HomeScreen';
-import './global.css';
+import React, { useState } from "react";
+import { StatusBar } from "expo-status-bar";
+import { View } from "react-native";
+import AppNavigation from "./components/navigation/AppNavigation";
+import "./global.css";
 
 export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  const handleLoginSuccess = () => {
-    setIsAuthenticated(true);
-  };
-
   return (
     <View className="flex-1">
-      {!isAuthenticated ? (
-        <LoginScreen onLoginSuccess={handleLoginSuccess} />
-      ) : (
-        <HomeScreen onLogout={() => setIsAuthenticated(false)} />
-      )}
+      <AppNavigation />
       <StatusBar style="auto" />
     </View>
   );

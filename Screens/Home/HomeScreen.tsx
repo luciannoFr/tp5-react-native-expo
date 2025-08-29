@@ -1,12 +1,16 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../types/types';
 
-interface HomeScreenProps {
-  onLogout: () => void;
-}
+type HomeScreenProps = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
-const HomeScreen = ({ onLogout }: HomeScreenProps) => {
+const HomeScreen = ({ navigation }: HomeScreenProps) => {
+  const handleLogout = () => {
+    navigation.navigate('Login');
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-blue-50">
       <StatusBar style="dark" />
@@ -34,7 +38,7 @@ const HomeScreen = ({ onLogout }: HomeScreenProps) => {
           </View>
 
           <TouchableOpacity 
-            onPress={onLogout}
+            onPress={handleLogout}
             className="bg-red-500 px-6 py-3 rounded-lg shadow"
           >
             <Text className="text-black font-semibold text-center">
