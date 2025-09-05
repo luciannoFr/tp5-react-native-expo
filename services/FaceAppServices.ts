@@ -1,4 +1,4 @@
-const BASE_URL = 'https://52ve8mm1q0ra.share.zrok.io';
+const BASE_URL = 'https://ixk9cqrvwl5t.share.zrok.io';
 
 export interface RegisterResponse {
   message: string;
