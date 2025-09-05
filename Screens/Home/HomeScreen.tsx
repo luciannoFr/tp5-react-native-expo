@@ -11,6 +11,10 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
     navigation.navigate('Login');
   };
 
+  const handleManageProducts = () => {
+    navigation.navigate('ProductManagement');
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-blue-50">
       <StatusBar style="dark" />
@@ -36,6 +40,15 @@ const HomeScreen = ({ navigation }: HomeScreenProps) => {
               Reconocimiento facial completado
             </Text>
           </View>
+
+          <TouchableOpacity 
+            onPress={handleManageProducts}
+            className="bg-blue-500 px-6 py-3 rounded-lg shadow mb-4"
+          >
+            <Text className="text-white font-semibold text-center">
+              Gestionar Productos
+            </Text>
+          </TouchableOpacity>
 
           <TouchableOpacity 
             onPress={handleLogout}
